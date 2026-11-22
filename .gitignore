@@ -66,6 +66,7 @@ home-assistant/configs/nut/.env
 home-assistant/configs/frigate/.env
 home-assistant/configs/mqtt/data/mosquitto.db
 home-assistant/configs/mqtt/data/
+home-assistant/custom_components/hakboard/
 
 # ==========================================
 # DATABASE FILES
@@ -76,6 +77,8 @@ home-assistant/configs/mqtt/data/
 **/*.sqlite
 **/*.sqlite3
 **/*.db
+
+immich/postgres/*
 
 # ==========================================
 # LOGS & TEMPORARY FILES
