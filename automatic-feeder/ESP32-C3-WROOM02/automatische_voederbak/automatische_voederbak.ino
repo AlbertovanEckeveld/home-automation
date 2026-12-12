@@ -18,12 +18,12 @@
  * 
  */
 
-const bool DEBUG = false;
+const bool DEBUG = true;
 
 const int MOTOR1_1 = 3;                                       // GPIO 3 = MOTOR 1 = relay 1 | Dicht laten draaien
 const int MOTOR1_2 = 2;                                       // GPIO 2 = MOTOR 1 = relay 2 | Open laten draaien
 const int MOTOR2_1 = 1;                                       // GPIO 1 = MOTOR 2 = relay 1 | Dicht laten draaien
-const int MOTOR2_2 = 0;                                       // GPIO 0 = MOTOR 2 = relay 2 | Open laten draaien
+const int MOTOR2_2 = 21;                                      // GPIO 21 = MOTOR 2 = relay 2 | Open laten draaien
 
 const int relays[] = {
   MOTOR2_2,
@@ -31,14 +31,6 @@ const int relays[] = {
   MOTOR1_2,
   MOTOR1_1
 };
-
-const int MAX_OPEN_POGINGEN  = 3;                             // aantal pogingen na openen timeout per motor
-//const int MAX_SLUIT_POGINGEN = 3;                           // aantal pogingen na dicht timeout per motor (wordt niet gebruikt)
-
-const unsigned long MOTOR1_SLUITTIJD = 19000;                 // 19 seconden | Motor 1 doet 19 seconden over klep dichten
-const unsigned long MOTOR2_SLUITTIJD = 27000;                 // 27 seconden | Motor 1 doet 27 seconden over klep dichten
-const unsigned long MOTOR1_OPEN_TIMEOUT = 20000;              // 20 seconden | als draai timeout
-const unsigned long MOTOR2_OPEN_TIMEOUT = 30000;              // 30 seconden | als draai timeout
 
 const int SENSOR_MOTOR1_DICHT = 4;                            // GPIO 4 = SENSOR voor motor 1 of klep dicht is (wordt niet gebruikt)
 const int SENSOR_MOTOR1_OPEN = 5;                             // GPIO 5 = SENSOR voor motor 1 of klep open is (
@@ -51,6 +43,14 @@ const int sensors[] = {
   SENSOR_MOTOR2_DICHT,
   SENSOR_MOTOR2_OPEN
 };
+
+const int MAX_OPEN_POGINGEN  = 3;                             // aantal pogingen na openen timeout per motor
+//const int MAX_SLUIT_POGINGEN = 3;                           // aantal pogingen na dicht timeout per motor (wordt niet gebruikt)
+
+const unsigned long MOTOR1_SLUITTIJD = 19000;                 // 19 seconden | Motor 1 doet 19 seconden over klep dichten
+const unsigned long MOTOR2_SLUITTIJD = 27000;                 // 27 seconden | Motor 1 doet 27 seconden over klep dichten
+const unsigned long MOTOR1_OPEN_TIMEOUT = 20000;              // 20 seconden | als draai timeout
+const unsigned long MOTOR2_OPEN_TIMEOUT = 30000;              // 30 seconden | als draai timeout
 
 // Wifi instellingen
 unsigned long laatsteTimeSync = 0;
@@ -77,7 +77,6 @@ struct VoerMoment {                                                 // structuur
   int startMinute;
 };
 
-
 VoerMoment schema[] = {                                             // Schema wanneer de kleppen open moeten zijn.
   {7, 0},                                                           // Open: 06:00 Dicht: 06:20
   {10, 0},                                                          // Open: 09:00 Dicht: 09:20
@@ -92,8 +91,8 @@ VoerMoment schema[] = {                                             // Schema wa
 const int VOER_DUUR_MINUTEN = 15;                                   // hoelang de klep open is
 
 void setup() {                                                      // stukje opstart code
-  Serial.begin(115200);
-  delay(100);
+  Serial.begin(9600);
+  delay(200);
   Serial.println("AlbertoVE Automatische voederbak gestart");
 
   setupMotors();                                                    // zet alle motor GPIO's op output
